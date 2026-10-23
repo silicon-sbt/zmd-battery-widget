@@ -123,11 +123,7 @@ class App : Application() {
 
         // 防冻结：进程一启动就重新武装「弹岛广播 + 充电 Job」。
         // 进程活着就能从广播收插电；进程被冻死后靠 JobScheduler 充电任务拉起再补播。
-        try {
-            Keepalive.rearm(this)
-        } catch (t: Throwable) {
-            LogFile.e("App", "Keepalive.rearm 失败", t)
-        }
+        Keepalive.rearm(this)
     }
 
     private fun startHint(context: Context) {

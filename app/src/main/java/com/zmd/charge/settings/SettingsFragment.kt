@@ -245,14 +245,13 @@ class SettingsFragment : PreferenceFragmentCompat(),
 
     /**
      * 跳 vivo/iQOO 的「后台高耗电管理」——那里才是决定 App 会不会被冻结的地方。
-     * 非 vivo 设备回落：先试标准电池优化页，再试应用详情。
+     * 非 vivo 机型，或该页面在本机不存在时：弹通用指引，并给一个去应用详情的入口。
      */
     private fun openHighUsage() {
         val ctx = context ?: return
-        val vivo = BackgroundGuard.vivoHighUsageIntent()
-        if (vivo != null && BackgroundGuard.isVivoFamily()) {
+        if (BackgroundGuard.isVivoFamily()) {
             try {
-                startActivity(vivo)
+                startActivity(BackgroundGuard.vivoHighUsageIntent())
                 return
             } catch (t: Throwable) {
                 LogFile.e("Guard", "打开后台高耗电管理失败，回落通用设置", t)

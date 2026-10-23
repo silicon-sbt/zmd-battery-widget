@@ -16,6 +16,7 @@ object ChargePop {
     private var lastShownAt = 0L
 
     /** 设置页的"预览"按钮：无视冷却与前台判断，强制播一次。 */
+    @Synchronized
     fun showNow(ctx: Context): Boolean {
         lastShownAt = 0L
         return launch(ctx)
@@ -35,7 +36,7 @@ object ChargePop {
         return launch(ctx)
     }
 
-    @Synchronized
+    /** 只由 [show] / [showNow] 调用，二者已持锁，这里不再重复加锁。 */
     private fun launch(ctx: Context): Boolean {
         // 优先走悬浮窗：只有它才能盖在桌面/别的 App 上
         val (level, plugged) = ChargePopOverlay.readSticky(ctx)

@@ -85,18 +85,11 @@ object BackgroundGuard {
      * 实测在 OriginOS 6 上，App 被它判定进冻结名单后，连插电广播都收不到，JobScheduler 也会被拦。
      * 只有在这里把本应用设为「允许 / 不限制」才能真正解决。
      *
-     * 返回 null 表示当前不是 vivo/iQOO，或页面不存在 —— 调用方应回落到通用设置页。
+     * 只构造 Intent，不做存在性校验 —— 页面是否真的存在，交给 startActivity 抛异常时由调用方回落。
      */
-    fun vivoHighUsageIntent(): Intent? {
-        return try {
-            val i = Intent()
-            i.setClassName("com.iqoo.powersaving", "com.iqoo.powersaving.BackgroundHighUsageActivity")
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            i
-        } catch (t: Throwable) {
-            null
-        }
-    }
+    fun vivoHighUsageIntent(): Intent =
+        Intent().setClassName("com.iqoo.powersaving", "com.iqoo.powersaving.BackgroundHighUsageActivity")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     /** 当前是不是 vivo/iQOO 系（仅用于把指引文案说对，不用于功能判断）。 */
     fun isVivoFamily(): Boolean {

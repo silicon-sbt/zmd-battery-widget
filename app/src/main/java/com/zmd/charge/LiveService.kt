@@ -5,17 +5,10 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.content.pm.ServiceInfo
 import android.os.Build
-import android.os.Handler
 import android.os.IBinder
-import android.os.Looper
-import android.os.PowerManager
-import com.zmd.charge.chargepop.ChargePop
 import com.zmd.charge.log.LogFile
 import com.zmd.charge.settings.Prefs
 import com.zmd.charge.settings.SettingsActivity
@@ -23,13 +16,12 @@ import com.zmd.charge.widget.BatteryWidgetProvider
 
 /**
  * 前台服务：常驻以保证进程存活，并让 App 处于前台状态（广播走前台队列），
- * 从而使电量/插拔电刷新稳定在毫秒级；同时承担"插电弹动画"的监听。
+ * 从而使电量刷新稳定在毫秒级。
  * 通知为【静默】：IMPORTANCE_LOW、无声音、无震动、不显示角标。
+ *
+ * 插拔电广播与弹岛已统一交给 Keepalive 管理，本服务不再自己注册。
  */
 class LiveService : Service() {
-
-    private val mainHandler = Handler(Looper.getMainLooper())
-    private var pendingPop: Runnable? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -60,7 +52,7 @@ class LiveService : Service() {
         } catch (t: Throwable) {
             LogFile.e("Service", "startForeground 失败", t)
         }
-        Keepalive.rearm(this)  // 弹岛广播 & 充电 Job 统一由 Keepalive 武装
+        // 不在这里调 rearm —— onStartCommand 必然紧跟 onCreate，统一在那边武装一次即可
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -71,8 +63,6 @@ class LiveService : Service() {
     }
 
     override fun onDestroy() {
-        pendingPop?.let { mainHandler.removeCallbacks(it) }
-        pendingPop = null
         LogFile.i("Service", "前台服务已停止")
         super.onDestroy()
     }
