@@ -25,7 +25,7 @@
             android:layout_height="wrap_content"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/harmonyos_sans_sc_medium"
             android:textColor="@color/text_primary"
             android:includeFontPadding="false"
             android:text="@string/app_name"/>
@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
             android:textSize="11sp"
-            android:fontFamily="monospace"
+            android:fontFamily="@font/harmonyos_sans_sc_medium"
             android:textColor="@color/text_tertiary"
             android:includeFontPadding="false"
             android:letterSpacing="0.1"

@@ -20,7 +20,7 @@
         android:text="@string/log_title"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/harmonyos_sans_sc_medium"
         android:textColor="@color/text_primary"/>
 
     <LinearLayout
@@ -93,7 +93,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="10sp"
-            android:fontFamily="monospace"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
             android:textColor="@color/text_secondary"
             android:textIsSelectable="true"/>
     </ScrollView>

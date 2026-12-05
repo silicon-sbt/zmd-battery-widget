@@ -27,7 +27,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
                 android:textColor="@color/text_primary"
-                android:fontFamily="sans-serif"
+                android:fontFamily="@font/harmonyos_sans_sc_medium"
                 android:includeFontPadding="false"/>
             <TextView
                 android:id="@+id/row_summary"
@@ -37,7 +37,7 @@
                 android:textSize="13sp"
                 android:lineSpacingExtra="2dp"
                 android:textColor="@color/text_tertiary"
-                android:fontFamily="sans-serif"
+                android:fontFamily="@font/harmonyos_sans_sc_regular"
                 android:includeFontPadding="false"/>
         </LinearLayout>
         <TextView
@@ -47,7 +47,7 @@
             android:layout_marginStart="12dp"
             android:textSize="14sp"
             android:textColor="@color/text_secondary"
-            android:fontFamily="monospace"
+            android:fontFamily="@font/harmonyos_sans_sc_medium"
             android:includeFontPadding="false"/>
         <ImageView
             android:id="@+id/row_chevron"

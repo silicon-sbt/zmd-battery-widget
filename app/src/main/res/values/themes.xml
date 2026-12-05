@@ -60,14 +60,14 @@
     <style name="Zmd.Dialog.Title" parent="@android:style/TextAppearance.Material.Title">
         <item name="android:textSize">18sp</item>
         <item name="android:textColor">@color/text_primary</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/harmonyos_sans_sc_medium</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 
     <style name="Zmd.Dialog.Body" parent="@android:style/TextAppearance.Material.Body1">
         <item name="android:textSize">16sp</item>
         <item name="android:textColor">@color/text_primary</item>
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/harmonyos_sans_sc_medium</item>
         <item name="android:lineSpacingExtra">3dp</item>
     </style>
 </resources>

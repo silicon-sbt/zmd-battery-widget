@@ -23,7 +23,7 @@
                 android:layout_weight="1"
                 android:textSize="16sp"
                 android:textColor="@color/text_primary"
-                android:fontFamily="sans-serif"
+                android:fontFamily="@font/harmonyos_sans_sc_medium"
                 android:includeFontPadding="false"/>
             <TextView
                 android:id="@+id/row_value"
@@ -31,7 +31,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
                 android:textColor="@color/accent_yellow_green"
-                android:fontFamily="monospace"
+                android:fontFamily="@font/harmonyos_sans_sc_medium"
                 android:includeFontPadding="false"/>
         </LinearLayout>
         <TextView
@@ -41,7 +41,7 @@
             android:layout_marginTop="4dp"
             android:textSize="13sp"
             android:textColor="@color/text_tertiary"
-            android:fontFamily="sans-serif"
+            android:fontFamily="@font/harmonyos_sans_sc_regular"
             android:includeFontPadding="false"/>
         <SeekBar
             android:id="@+id/row_seek"

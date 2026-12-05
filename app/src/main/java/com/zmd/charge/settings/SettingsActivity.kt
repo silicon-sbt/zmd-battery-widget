@@ -427,6 +427,8 @@ class SettingsActivity : AppCompatActivity() {
             backgroundTintList = android.content.res.ColorStateList.valueOf(
                 ContextCompat.getColor(context, R.color.accent_yellow_green)
             )
+            androidx.core.content.res.ResourcesCompat.getFont(context, R.font.harmonyos_sans_sc_regular)
+                ?.let { typeface = it }
         }
         AlertDialog.Builder(this, R.style.Theme_ZmdCharge_Dialog)
             .setTitle("标称容量 (mAh)")

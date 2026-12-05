@@ -19,7 +19,7 @@
         android:layout_height="wrap_content"
         android:textSize="12sp"
         android:textStyle="bold"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/harmonyos_sans_sc_medium"
         android:letterSpacing="0.06"
         android:includeFontPadding="false"
         android:textColor="@color/text_secondary"/>

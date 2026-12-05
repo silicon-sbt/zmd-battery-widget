@@ -73,10 +73,9 @@ APK 内嵌的 HarmonyOS Sans SC 字体已做**子集化**（仅含本应用用�
 
 要求：Android SDK 35、Gradle 8.11.1、JDK 17+（仓库已配 `android.overridePathCheck=true` 兼容含中文目录名）。
 
-> 字体（HarmonyOS Sans SC，约 24MB）不进 git，首次构建前先运行：
-> ```powershell
-> .\fetch-fonts.ps1
-> ```
+字体（HarmonyOS Sans SC）已随仓库提供**子集**版本，克隆即可构建；三个字重合计约 365 KB。
+
+> 子集只包含界面实际用到的字符（约 380 字）。**改动界面文案后如果出现缺字的方块**，把新字补进 `tools/subset_fonts.py` 的 `CHARSET`，然后执行 `pip install fonttools` 与 `.etch-fonts.ps1` 重新生成。
 
 ```bash
 gradle assembleDebug   # 产物：app/build/outputs/apk/debug/app-debug.apk
