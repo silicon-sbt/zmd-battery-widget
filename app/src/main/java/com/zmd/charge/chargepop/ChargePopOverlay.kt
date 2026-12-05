@@ -62,6 +62,14 @@ object ChargePopOverlay {
         val target = com.zmd.charge.settings.Prefs.chargePopAlpha(app) / 100f
         val layerAlpha = if (target >= 0.999f) 1f
         else (1.0 - Math.pow((1.0 - target).toDouble(), 1.0 / LAYERS)).toFloat()
+        // 让出状态栏：岛贴在状态栏【下方】，而不是把它整条盖住。
+        // 之前 y=0 + FLAG_LAYOUT_NO_LIMITS 会让层一直顶到屏幕物理顶端，
+        // 结果状态栏被完全遮住 —— 用户在岛展示的几秒里下拉不出通知栏。
+        val statusBarH = statusBarHeightPx(app)
+        // 触摸策略：
+        //  - 不用 FLAG_NOT_TOUCHABLE，否则无法感知"下滑隐藏"；
+        //  - 但用 FLAG_NOT_FOCUSABLE，保证不抢输入焦点、不影响点下面的东西；
+        //  - 岛只在自身那块矩形内接收触摸，下方区域照常透传。
         val lp = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
             heightPx,
@@ -70,22 +78,28 @@ object ChargePopOverlay {
             else
                 @Suppress("DEPRECATION") WindowManager.LayoutParams.TYPE_SYSTEM_ALERT,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
                 WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
             x = 0
-            y = 0
+            y = statusBarH
             // 明确要求不透明合成，避免个别 ROM 把第三方悬浮层按半透明渲染
             alpha = 1.0f
+            // 系统给悬浮窗加的 insets 会再叠一层偏移，这里自己算，关掉自动适配
+            if (Build.VERSION.SDK_INT >= 28) {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
         }
         return try {
             var duration = 6000L
             repeat(LAYERS) {
-                val v = com.zmd.charge.chargepop.upstream.UpstreamPopView(app, level, plugged, capacityMah(app))
+                val v = com.zmd.charge.chargepop.upstream.UpstreamPopView(
+                    app, level, plugged, capacityMah(app),
+                    onDismiss = { hide() }   // 上滑/轻点收起，不必等它自己消失
+                )
                 v.alpha = layerAlpha
                 wm.addView(v, lp)
                 views.add(v)
@@ -100,6 +114,14 @@ object ChargePopOverlay {
             hide()
             false
         }
+    }
+
+    /** 状态栏高度（像素）。取不到时用 24dp 兜底。 */
+    private fun statusBarHeightPx(app: Context): Int {
+        val res = app.resources
+        val id = res.getIdentifier("status_bar_height", "dimen", "android")
+        val h = if (id > 0) res.getDimensionPixelSize(id) else 0
+        return if (h > 0) h else (24f * res.displayMetrics.density).toInt()
     }
 
     fun hide() {

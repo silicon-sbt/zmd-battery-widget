@@ -42,4 +42,27 @@ object Prefs {
     fun capacityFallback(c: Context): Int =
         PreferenceManager.getDefaultSharedPreferences(c).getString("capacity_fallback", "5500")
             ?.toIntOrNull() ?: 5500
+
+    /**
+     * 「本次插电弹岛的时间戳」——必须跨进程存活，不能用内存变量。
+     *
+     * 为什么持久化：守卫原本是进程内 boolean，但进程会被杀/重启（组件每 60s 唤醒、
+     * 切换前台应用触发 onUpdate、系统回收都会重启进程）。一重启标志就归零，
+     * rearm 又看到"正在充电"→ 再弹一次，表现就是「充电期间切换应用会莫名弹出岛」。
+     *
+     * 存时间戳而不是布尔，是为了兜住「拔电时进程已死、收不到广播」的情况：
+     * 否则标志永远为 true，下次插电就再也不弹了。超过过期窗口自动视为新一轮。
+     */
+    fun chargePopShownAt(c: Context): Long =
+        PreferenceManager.getDefaultSharedPreferences(c).getLong("charge_pop_shown_at", 0L)
+
+    fun setChargePopShownAt(c: Context, at: Long) {
+        try {
+            PreferenceManager.getDefaultSharedPreferences(c).edit()
+                .putLong("charge_pop_shown_at", at).apply()
+        } catch (_: Throwable) {}
+    }
+
+    /** 清除"本次已弹"记录（拔电时调用，表示进入新一轮插电周期）。 */
+    fun clearChargePopShown(c: Context) = setChargePopShownAt(c, 0L)
 }

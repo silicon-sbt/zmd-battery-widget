@@ -24,6 +24,8 @@ class UpstreamPopView(
     level: Int,
     plugged: Int,
     capacityMah: Int,
+    /** 用户主动收起时回调（上滑 / 点击）。为空则不可交互。 */
+    private val onDismiss: (() -> Unit)? = null,
 ) : FrameLayout(context) {
 
     private val hud = EndfieldHudView(context, context.assets)
@@ -62,7 +64,46 @@ class UpstreamPopView(
             ).apply { this.topMargin = topMargin }
         )
         animator.start()
+        installDismissGesture()
         Log.i("UpstreamPop", "island start topMarginPx=" + topMargin + " hudW=" + w + " hudH=" + hudH + " durationMs=" + timeline.durationMillis)
+    }
+
+    /**
+     * 收起手势：上滑或轻点立刻收起岛。
+     * 只在"岛"这块矩形内生效（窗口按内容高度开、不铺满屏幕），
+     * 下方区域照常落到下面的应用，不影响正常点击。
+     */
+    private fun installDismissGesture() {
+        val callback = onDismiss ?: return
+        val threshold = (24f * resources.displayMetrics.density).toInt()
+        val touchSlop = android.view.ViewConfiguration.get(context).scaledTouchSlop
+        var downY = 0f
+        var moved = false
+        setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                android.view.MotionEvent.ACTION_DOWN -> { downY = e.rawY; moved = false; true }
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    val dy = downY - e.rawY
+                    if (dy > touchSlop) {
+                        moved = true
+                        v.translationY = -dy.coerceAtMost(threshold * 3f)
+                    }
+                    true
+                }
+                android.view.MotionEvent.ACTION_UP -> {
+                    val dy = downY - e.rawY
+                    if (moved && dy > threshold) callback()
+                    else v.animate().translationY(0f).setDuration(120).start()
+                    true
+                }
+                android.view.MotionEvent.ACTION_CANCEL -> {
+                    v.animate().translationY(0f).setDuration(120).start(); true
+                }
+                else -> false
+            }
+        }
+        isClickable = true
+        setOnClickListener { callback() }
     }
 
     val durationMillis: Long get() = timeline.durationMillis

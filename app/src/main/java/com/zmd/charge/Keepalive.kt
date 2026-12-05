@@ -53,6 +53,13 @@ object Keepalive {
     private var lastDisconnectAt = 0L
     private const val DISCONNECT_GUARD_MS = 8_000L
 
+    /**
+     * 「本轮插电已弹过」的有效窗口。超时后视为新一轮，允许再次补播。
+     * 取 12 小时：正常一次充电远短于此；同时兜住「拔电时进程已死、错过广播」的死锁——
+     * 否则标志永远不失效，下次插电就再也不弹了。
+     */
+    private const val POP_WINDOW_MS = 12 * 60 * 60 * 1000L
+
     /** 息屏插电时排队等待弹出的任务；拔电或重复插电时要能取消，否则会在错误时机弹出来。 */
     private var pendingSettlePop: Runnable? = null
 
@@ -70,35 +77,28 @@ object Keepalive {
      * 解冻自愈后不必等用户下一次插拔。多个入口共用同一个一次性闸，避免连弹。
      */
     private fun catchUpPopup(context: Context, from: String) {
-        // 先查最廉价的进程内闸/时间闸，再读 prefs 与电池状态 ——
-        // 后两者都是 binder 往返，而绝大多数调用会在这里就被挡掉。
-        if (isRearmPopupDone() || justDisconnected()) return
+        if (justDisconnected()) return
         try {
-            if (Prefs.chargePop(context) && BatteryData.isCharging(context)) {
-                if (markRearmPopupOnce()) {
-                    LogFile.i("Keepalive", from + "：当前正在充电，补播一次插电动画")
-                    ChargePop.show(context)
-                }
+            if (!Prefs.chargePop(context)) return
+            if (!BatteryData.isCharging(context)) return
+
+            // 关键：用「跨进程持久化」的已弹时间戳，而不是内存变量。
+            // 进程被杀重启后内存标志归零，会导致充电期间反复补弹（切换应用就弹）。
+            val shownAt = Prefs.chargePopShownAt(context)
+            val now = System.currentTimeMillis()
+            if (shownAt != 0L && now - shownAt < POP_WINDOW_MS) {
+                return   // 本轮插电已经弹过，不再补
             }
+
+            Prefs.setChargePopShownAt(context, now)
+            LogFile.i("Keepalive", from + "：本次插电首次唤醒，补播一次插电动画")
+            ChargePop.show(context)
         } catch (t: Throwable) {
             LogFile.e("Keepalive", from + " 补播失败", t)
         }
     }
 
-    /** rearm 补播闸：同一进程内只允许补播一次，避免多入口并发连弹。 */
-    private var rearmPopupDone = false
-
-    @Synchronized
-    private fun isRearmPopupDone(): Boolean = rearmPopupDone
-
-    @Synchronized
-    private fun markRearmPopupOnce(): Boolean {
-        if (rearmPopupDone) return false
-        rearmPopupDone = true
-        return true
-    }
-
-    /** 取消还在排队的延后弹岛。 */
+    /** 取消还在排队的延后弹岛（息屏插电延迟 3.6s，期间拔掉就不该再弹）。 */
     private fun cancelPendingPop() {
         pendingSettlePop?.let { mainHandler.removeCallbacks(it) }
         pendingSettlePop = null
@@ -108,11 +108,6 @@ object Keepalive {
     @Synchronized
     private fun justDisconnected(): Boolean =
         lastDisconnectAt != 0L && SystemClock.elapsedRealtime() - lastDisconnectAt < DISCONNECT_GUARD_MS
-
-    @Synchronized
-    private fun resetRearmPopupGate() {
-        rearmPopupDone = false
-    }
 
     /**
      * 被 JobScheduler 唤醒时的入口：只重新武装广播 + 必要时补弹岛。
@@ -127,8 +122,8 @@ object Keepalive {
     /** 插电事件统一入口（动态广播触发，真插电）。 */
     fun onChargeConnected(context: Context) {
         if (!Prefs.chargePop(context)) return
-        // 真插电已经要播了，占住补播闸，避免紧接着 rearm/Job 因"正在充电"再补一次
-        markRearmPopupOnce()
+        // 真插电：标记"本次已弹"，避免随后 rearm/Job 补播重复弹一次
+        Prefs.setChargePopShownAt(context, System.currentTimeMillis())
         LogFile.i("Keepalive", "插电事件到达，开始弹岛")
         try {
             val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
@@ -162,11 +157,10 @@ object Keepalive {
                     }
                     Intent.ACTION_POWER_DISCONNECTED -> {
                         lastDisconnectAt = SystemClock.elapsedRealtime()
-                        // 拔电时取消还在排队的延后弹岛（息屏插电被延后 3.6s，期间拔掉了就不该再弹）
                         cancelPendingPop()
-                        // 拔电后复位补播闸：下次插电（哪怕是解冻补播）还能正常补一次
-                        resetRearmPopupGate()
-                        LogFile.i("Keepalive", "收到拔电广播（拔电不弹岛）")
+                        // 拔电 = 新一轮插电周期的开始，清掉"已弹"记录
+                        Prefs.clearChargePopShown(c)
+                        LogFile.i("Keepalive", "收到拔电广播（拔电不弹岛，复位已弹标志）")
                     }
                 }
             }

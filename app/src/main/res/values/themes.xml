@@ -11,6 +11,7 @@
         <item name="android:textColorHint">@color/text_tertiary</item>
         <!-- 关键：App 主题里 textColorPrimary 是白色，若不给弹窗指定深色弹窗主题，
              DayNight 浅色弹窗背景 + 白字 = 白字白底看不见（用户反馈的"弹窗说明没显示/是白的"） -->
+        <item name="preferenceTheme">@style/Theme.ZmdCharge.Preference</item>
         <item name="alertDialogTheme">@style/Theme.ZmdCharge.Dialog</item>
         <item name="android:alertDialogTheme">@style/Theme.ZmdCharge.Dialog</item>
     </style>
@@ -49,5 +50,42 @@
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <!-- ============ 设置页视觉：统一行距、分组标题、分隔线 ============ -->
+    <!-- 用 preferenceTheme 覆盖，避免逐条改 layout（奥卡姆：一处生效全局） -->
+    <style name="Theme.ZmdCharge.Preference" parent="PreferenceThemeOverlay">
+        <item name="preferenceCategoryStyle">@style/Zmd.PrefCategory</item>
+        <item name="preferenceStyle">@style/Zmd.Pref</item>
+        <item name="switchPreferenceCompatStyle">@style/Zmd.Pref</item>
+        <item name="checkBoxPreferenceStyle">@style/Zmd.Pref</item>
+        <item name="seekBarPreferenceStyle">@style/Zmd.PrefSeek</item>
+    </style>
+
+    <!-- 分组标题：小字号 + 强调色 + 上留白，替代原来那行又粗又大的黄色标题 -->
+    <style name="Zmd.PrefCategory" parent="@style/Preference.Category">
+        <item name="android:layout">@layout/zmd_pref_category</item>
+    </style>
+
+    <!--
+      行样式：间距收紧 + 标题字号钉死。
+      字号之所以要管：preferenceStyle 继承链在不同 AppCompat 版本下会解析成
+      较大的 Subhead（实测 18~20sp），终末地是编辑风，标题应当偏小、字重中等。
+    -->
+    <style name="Zmd.Pref" parent="@style/Preference">
+        <item name="android:paddingTop">13dp</item>
+        <item name="android:paddingBottom">13dp</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:titleTextAppearance">@style/Zmd.Text.Title</item>
+    </style>
+
+    <style name="Zmd.Text.Title" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="Zmd.PrefSeek" parent="@style/Preference.SeekBarPreference">
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">16dp</item>
     </style>
 </resources>

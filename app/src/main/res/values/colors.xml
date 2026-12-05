@@ -1,16 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_capsule">#312F30</color>
-    <color name="accent_yellow_green">#C6CA4C</color>
+    <!--
+      终末地配色，取自官方规范（endfield-ui 设计规范 / 官网实测）：
+        信号黄 #FFFA00  —— 只做"信号"，不铺大面积（行动/选中/进度/强调）
+        墨黑   #191919  —— 主背景
+        面板   #181A18  —— 次级容器（比主背景略偏绿，来自官方暗色面板）
+        纸白   #F2F2F0  —— 主文字（不是纯白，留纸感）
+        状态绿 #00FFA2  —— 仅表达"已连接/已验证"，本项目用于充电中
+      原则：大面积只用中性色，黄是信号不是装饰。
+    -->
+
+    <!-- 背景层 -->
+    <color name="bg_capsule">#191919</color>
+    <color name="bg_panel">#181A18</color>
+
+    <!-- 信号色：终末地黄 -->
+    <color name="accent_yellow_green">#FFFA00</color>
+    <!-- 信号色的暗态（未激活/次要描边），按 #FFFA00 压暗得到 -->
+    <color name="accent_yellow_dim">#8A8700</color>
+
+    <!-- 状态色：充电中 = 已验证/在线 -->
+    <color name="accent_green">#00FFA2</color>
+    <!-- 低电量告警 -->
     <color name="accent_red">#FF4D4F</color>
+
+    <!-- 组件里的图标底板 -->
     <color name="icon_plate">#E9E7E4</color>
     <color name="icon_dark">#141313</color>
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#99FFFFFF</color>
-    <color name="text_tertiary">#66FFFFFF</color>
-    <color name="badge_dark">#262425</color>
-    <color name="track_dark">#4A4849</color>
-    <!-- 充电提示脉冲用的"暗帧"（按胶囊底色 #312F30 混合 55% 得到，替代 alpha 动画） -->
-    <color name="accent_yellow_green_dim">#74753C</color>
+
+    <!-- 文字三层（纸白起手，逐层降低不透明度） -->
+    <color name="text_primary">#F2F2F0</color>
+    <color name="text_secondary">#99F2F2F0</color>
+    <color name="text_tertiary">#66F2F2F0</color>
+
+    <!-- 分隔线 / 轨道 -->
+    <color name="divider">#1FF2F2F0</color>
+    <color name="badge_dark">#232323</color>
+    <color name="track_dark">#3A3A3A</color>
+
+    <!-- 充电提示脉冲用的"暗帧"（按 #FFFA00 与底色 #191919 混合 55% 得到） -->
+    <color name="accent_yellow_green_dim">#8C8926</color>
     <color name="text_primary_dim">#888888</color>
 </resources>
