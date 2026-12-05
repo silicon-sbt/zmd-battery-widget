@@ -200,7 +200,7 @@ private fun buildViews(context: Context, id: Int): RemoteViews {
             R.id.charge_title,
             ContextCompat.getColor(
                 context,
-                if (bright) R.color.text_primary else R.color.text_primary_dim
+                if (bright) R.color.widget_text_primary else R.color.widget_text_tertiary
             )
         )
     } else {
@@ -221,13 +221,13 @@ private fun buildViews(context: Context, id: Int): RemoteViews {
         val isLow = snap.percent < threshold
         views.setTextColor(R.id.txt_percent,
             ContextCompat.getColor(context,
-                if (isLow) R.color.accent_red else R.color.text_primary))
+                if (isLow) R.color.accent_red else R.color.widget_text_primary))
         views.setTextColor(R.id.txt_remaining,
             ContextCompat.getColor(context,
-                if (isLow) R.color.accent_red else R.color.text_primary))
+                if (isLow) R.color.accent_red else R.color.widget_text_primary))
         views.setTextColor(R.id.txt_max,
             ContextCompat.getColor(context,
-                if (isLow) R.color.accent_red else R.color.text_secondary))
+                if (isLow) R.color.accent_red else R.color.widget_text_secondary))
     }
 
     val pi = PendingIntent.getActivity(

@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  自适应图标前景：刀锋闪电，绕 y=12 水平切变 tan(13°)，两道横切边保持水平。
-  与 drawable/ic_bolt.png 使用同一条路径（那边是位图，组件 RemoteViews 需要）。
+  自适应图标前景：刀锋闪电，绕 y=12 做 tan(-16.7°) 水平切变。
+  负斜率 = 向右上倾（斜体感）；两道横切边的 y 不变，因此仍保持水平。
+  与 drawable/ic_bolt.png 同一条路径（组件用位图，RemoteViews 对 vector 支持不可靠）。
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:scaleX="2.0" android:scaleY="2.0"
-        android:translateX="30" android:translateY="30">
+    <group android:scaleX="2.7" android:scaleY="2.7"
+        android:translateX="20.9" android:translateY="21.6">
         <path
             android:fillColor="@color/accent_yellow_green"
-            android:pathData="M12.46 1 L6.29 12.4 L11.29 12.4 L11.74 23 L18.22 11.2 L13.22 11.2 Z"/>
+            android:pathData="M18.3 1 L6.08 12.4 L11.08 12.4 L5.9 23 L18.64 11.2 L13.64 11.2 Z"/>
     </group>
 </vector>
