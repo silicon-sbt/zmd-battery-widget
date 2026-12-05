@@ -47,17 +47,17 @@
                 <TextView android:id="@+id/txt_remaining"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="18sp" android:textStyle="bold"
-                    android:fontFamily="@font/harmonyos_sans_sc_medium" android:textColor="@color/widget_text_primary"
+                    android:fontFamily="@font/harmonyos_sans_sc_medium" android:textColor="@color/text_primary"
                     android:text="5500"/>
                 <TextView android:id="@+id/txt_max"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_marginStart="2dp" android:textSize="18sp"
-                    android:fontFamily="@font/harmonyos_sans_sc_medium" android:textColor="@color/widget_text_secondary"
+                    android:fontFamily="@font/harmonyos_sans_sc_medium" android:textColor="@color/text_secondary"
                     android:text="/ 5500"/>
                 <TextView android:id="@+id/txt_unit"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_marginStart="3dp" android:textSize="11sp"
-                    android:fontFamily="@font/harmonyos_sans_sc_regular" android:textColor="@color/widget_text_tertiary"
+                    android:fontFamily="@font/harmonyos_sans_sc_regular" android:textColor="@color/text_tertiary"
                     android:text="mAh"/>
             </LinearLayout>
 
@@ -67,7 +67,7 @@
             <TextView android:id="@+id/txt_percent"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textSize="18sp" android:textStyle="bold"
-                android:fontFamily="@font/harmonyos_sans_sc_medium" android:textColor="@color/widget_text_primary"
+                android:fontFamily="@font/harmonyos_sans_sc_medium" android:textColor="@color/text_primary"
                 android:text="100%"/>
 
             <!-- 徽章：深墨圆盘 + 黄绿进度环 + 手机 -->
@@ -116,7 +116,7 @@
                 <TextView android:id="@+id/charge_title"
                     android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:layout_marginTop="2dp" android:textSize="20sp" android:textStyle="bold"
-                    android:fontFamily="@font/harmonyos_sans_sc_bold" android:textColor="@color/widget_text_primary"
+                    android:fontFamily="@font/harmonyos_sans_sc_bold" android:textColor="@color/text_primary"
                     android:text="快充模式"/>
             </LinearLayout>
         </LinearLayout>

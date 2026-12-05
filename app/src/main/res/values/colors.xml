@@ -2,23 +2,22 @@
 <resources>
     <!--
       配色来源：colormason（brand #FFFA00 / scheme monochromatic / dark）
-      生成命令：python scripts/palette.py，参数 brand=FFFA00 scheme=monochromatic format=json
       规则：用语义 token，不要手改 hex；每一对前景/背景都做过对比度校验，
       手动微调会静默破坏比值。要变就换输入（brand/scheme）重新生成。
     -->
 
     <!-- Background -->
-    <color name="bg_capsule">#191917</color>   <!-- bg-canvas (neutral-950) -->
-    <color name="bg_panel">#2F2F2B</color>     <!-- bg-surface (neutral-900) -->
-    <color name="bg_raised">#484842</color>    <!-- bg-surface-raised (neutral-800) -->
+    <color name="bg_capsule">#191917</color>
+    <color name="bg_panel">#2F2F2B</color>
+    <color name="bg_raised">#484842</color>
 
-    <!-- Brand（primary-400 / 300）：暗底上的强调，已降到不刺眼 -->
+    <!-- Brand -->
     <color name="accent_yellow_green">#BDB900</color>
     <color name="accent_yellow_dim">#848100</color>
 
     <!-- Status -->
-    <color name="accent_green">#58AC6D</color>  <!-- bg-success dark -->
-    <color name="accent_red">#EA6959</color>    <!-- bg-error dark -->
+    <color name="accent_green">#58AC6D</color>
+    <color name="accent_red">#EA6959</color>
 
     <!-- Text -->
     <color name="text_primary">#EFEFED</color>
@@ -35,13 +34,4 @@
     <color name="icon_dark">#141313</color>
     <color name="accent_yellow_green_dim">#84812A</color>
     <color name="text_primary_dim">#8A8A84</color>
-
-    <!--
-      组件专用色：组件在桌面上直接压着壁纸，白色会非常刺眼，
-      所以组件里不用 text_primary（近白 #EFEFED），改用品牌黄 + 暖灰。
-    -->
-    <color name="widget_text_primary">#D3D260</color>    <!-- 主数字：品牌黄 -->
-    <color name="widget_text_secondary">#A9A79C</color>  <!-- 次要文字：暖灰 -->
-    <color name="widget_text_tertiary">#7E7C74</color>   <!-- 单位/说明：更暗 -->
-    <color name="widget_plate">#2A2A26</color>           <!-- 图标底板：深色，不再是白块 -->
 </resources>
