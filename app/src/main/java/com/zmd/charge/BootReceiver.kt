@@ -6,6 +6,7 @@ import android.content.Intent
 import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import com.zmd.charge.log.LogFile
+import com.zmd.charge.widget.BatteryWidgetProvider
 
 /**
  * 开机、以及应用被覆盖安装（升级）后，重新武装保活并刷新组件。
@@ -20,9 +21,7 @@ class BootReceiver : BroadcastReceiver() {
         if (!boot && !upgraded) return
         LogFile.init(context)
         LogFile.i("Boot", if (boot) "开机广播收到" else "应用升级完成，刷新组件")
-        if (upgraded) {
-            com.zmd.charge.widget.BatteryWidgetProvider.refresh(context)
-        }
+        if (upgraded) BatteryWidgetProvider.refresh(context)
         // 防冻结：开机即武装弹岛广播 + 充电 Job（不依赖是否开启"实时刷新"前台服务）
         Keepalive.rearm(context)
         val on = PreferenceManager.getDefaultSharedPreferences(context)
