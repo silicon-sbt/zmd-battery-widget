@@ -543,13 +543,13 @@ class EndfieldHudView(
 
         const val LOW_BATTERY_THRESHOLD = 20
 
-        val PILL_COLOR = Color.parseColor("#312F30")
-        val ICON_PLATE_COLOR = Color.parseColor("#E9E7E4")
+        val PILL_COLOR = Color.parseColor("#2F2F2B")
+        val ICON_PLATE_COLOR = Color.parseColor("#EFEFED")
         val BOLT_DARK_COLOR = Color.parseColor("#141313")
-        val TEXT_PRIMARY = Color.WHITE
-        val RIPPLE_COLOR = Color.parseColor("#656363")
-        val ACCENT_COLOR = Color.parseColor("#C6CA4C")
-        val BADGE_LOW_COLOR = Color.parseColor("#FF4D4F")
-        val BADGE_DARK_COLOR = Color.parseColor("#262425")
+        val TEXT_PRIMARY = Color.parseColor("#EFEFED")
+        val RIPPLE_COLOR = Color.parseColor("#3A3A36")
+        val ACCENT_COLOR = Color.parseColor("#BDB900")
+        val BADGE_LOW_COLOR = Color.parseColor("#EA6959")
+        val BADGE_DARK_COLOR = Color.parseColor("#2F2F2B")
     }
 }
