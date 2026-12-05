@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 日志导出：把 files/ 下的日志暴露成可分享的 content:// URI -->
+    <files-path name="logs" path="."/>
+    <!-- 导出副本写在 cache/export/，这里必须同时声明，否则 getUriForFile 会抛
+         "Failed to find configured root that contains ..."（实测） -->
+    <cache-path name="cache" path="."/>
+</paths>

@@ -83,6 +83,17 @@
         </receiver>
 
         <!-- 防冻结：JobScheduler 充电唤醒任务，由 system_server 调度，进程被冻死也会被拉起 -->
+        <!-- 日志导出成 .txt 文件分享（绕开纯文本 Intent 的大小上限） -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"/>
+        </provider>
+
         <service
             android:name=".ChargeTriggerJobService"
             android:exported="false"

@@ -49,6 +49,11 @@
             android:text="@string/log_share"/>
 
         <TextView
+            android:id="@+id/btn_export"
+            style="@style/LogChip"
+            android:text="@string/log_export"/>
+
+        <TextView
             android:id="@+id/btn_copy"
             style="@style/LogChip"
             android:text="@string/log_copy"/>

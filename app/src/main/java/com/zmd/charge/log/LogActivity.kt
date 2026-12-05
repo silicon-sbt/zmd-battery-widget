@@ -33,6 +33,7 @@ class LogActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.btn_refresh).setOnClickListener { load() }
         findViewById<TextView>(R.id.btn_share).setOnClickListener { share() }
         findViewById<TextView>(R.id.btn_copy).setOnClickListener { copyToClipboard() }
+        findViewById<TextView>(R.id.btn_export).setOnClickListener { exportFile() }
         findViewById<TextView>(R.id.btn_clear).setOnClickListener { confirmClear() }
 
         load()
@@ -62,6 +63,43 @@ class LogActivity : AppCompatActivity() {
             startActivity(Intent.createChooser(send, "分享日志"))
         } catch (t: Throwable) {
             Toast.makeText(this, "分享失败：" + t.message, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /**
+     * 导出成 .txt 文件再分享。
+     *
+     * 为什么不直接 ACTION_SEND 纯文本：Intent 的文本有大小上限（约 96KB 起会被系统截断），
+     * 真正的长日志会被静默砍掉，而用户以为拿到了完整证据。走文件就没有这个问题。
+     */
+    private fun exportFile() {
+        try {
+            val src = java.io.File(filesDir, "zmd-log.txt")
+            if (!src.exists() || src.length() == 0L) {
+                Toast.makeText(this, "暂无日志可导出", Toast.LENGTH_SHORT).show()
+                return
+            }
+            // 复制成带时间戳的副本，避免分享过程中日志继续写、对方拿到半截文件
+            val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.US)
+                .format(java.util.Date())
+            val outDir = java.io.File(cacheDir, "export").apply { mkdirs() }
+            val out = java.io.File(outDir, "zmd-log-" + stamp + ".txt")
+            src.copyTo(out, overwrite = true)
+
+            val uri = androidx.core.content.FileProvider.getUriForFile(
+                this, packageName + ".fileprovider", out
+            )
+            val send = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, "终末地电量 · 运行日志 " + stamp)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(Intent.createChooser(send, "导出日志"))
+            LogFile.i("Log", "已导出日志：" + out.name + " (" + out.length() + " 字节)")
+        } catch (t: Throwable) {
+            Toast.makeText(this, "导出失败：" + t.message, Toast.LENGTH_SHORT).show()
+            LogFile.e("Log", "导出日志失败", t)
         }
     }
 
