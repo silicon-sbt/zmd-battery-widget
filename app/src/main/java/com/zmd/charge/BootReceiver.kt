@@ -7,12 +7,22 @@ import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import com.zmd.charge.log.LogFile
 
-/** 开机后若用户已开启"实时刷新"，则重新拉起前台服务。 */
+/**
+ * 开机、以及应用被覆盖安装（升级）后，重新武装保活并刷新组件。
+ *
+ * 升级后必须自己推一次 RemoteViews：否则桌面上的组件会一直停在系统占位卡片，
+ * 要等用户手动打开一次应用才会恢复。
+ */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
+        val boot = intent.action == Intent.ACTION_BOOT_COMPLETED
+        val upgraded = intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
+        if (!boot && !upgraded) return
         LogFile.init(context)
-        LogFile.i("Boot", "开机广播收到")
+        LogFile.i("Boot", if (boot) "开机广播收到" else "应用升级完成，刷新组件")
+        if (upgraded) {
+            com.zmd.charge.widget.BatteryWidgetProvider.refresh(context)
+        }
         // 防冻结：开机即武装弹岛广播 + 充电 Job（不依赖是否开启"实时刷新"前台服务）
         Keepalive.rearm(context)
         val on = PreferenceManager.getDefaultSharedPreferences(context)

@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  组件图标底板：沿用上一版发布的色号 icon_plate = #E9E7E4（浅暖灰，不是纯白）。
+  上一版 APK 资源里就是这个值，保持不变以维持组件观感。
+-->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/icon_plate"/>
     <corners android:radius="10dp"/>
