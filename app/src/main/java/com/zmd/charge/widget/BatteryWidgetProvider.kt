@@ -187,7 +187,7 @@ private fun buildViews(context: Context, id: Int): RemoteViews {
         views.setTextViewText(R.id.charge_title, if (fast) "快充模式" else "充电中")
         views.setImageViewResource(
             R.id.charge_logo,
-            if (bright) R.drawable.ic_bolt_glow else R.drawable.ic_bolt_glow_dim
+            if (bright) R.drawable.ic_widget_bolt_glow else R.drawable.ic_widget_bolt_glow_dim
         )
         views.setTextColor(
             R.id.charge_sub,

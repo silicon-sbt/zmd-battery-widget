@@ -32,7 +32,7 @@
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_bolt"
+                    android:src="@drawable/ic_widget_bolt"
                     android:contentDescription="@string/widget_name"/>
             </FrameLayout>
 
@@ -100,7 +100,7 @@
             android:visibility="gone">
             <ImageView android:id="@+id/charge_logo"
                 android:layout_width="52dp" android:layout_height="52dp"
-                android:src="@drawable/ic_bolt_glow"
+                android:src="@drawable/ic_widget_bolt_glow"
                 android:contentDescription="@string/widget_name"/>
             <LinearLayout
                 android:layout_width="wrap_content"
