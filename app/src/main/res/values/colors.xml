@@ -1,44 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-      终末地配色，取自官方规范（endfield-ui 设计规范 / 官网实测）：
-        信号黄 #FFFA00  —— 只做"信号"，不铺大面积（行动/选中/进度/强调）
-        墨黑   #191919  —— 主背景
-        面板   #181A18  —— 次级容器（比主背景略偏绿，来自官方暗色面板）
-        纸白   #F2F2F0  —— 主文字（不是纯白，留纸感）
-        状态绿 #00FFA2  —— 仅表达"已连接/已验证"，本项目用于充电中
-      原则：大面积只用中性色，黄是信号不是装饰。
+      配色来源：colormason（brand #FFFA00 / scheme monochromatic / dark）
+      生成命令：python scripts/palette.py，参数 brand=FFFA00 scheme=monochromatic format=json
+      规则：用语义 token，不要手改 hex；每一对前景/背景都做过对比度校验，
+      手动微调会静默破坏比值。要变就换输入（brand/scheme）重新生成。
     -->
 
-    <!-- 背景层 -->
-    <color name="bg_capsule">#131313</color>
-    <color name="bg_panel">#181A18</color>
+    <!-- Background -->
+    <color name="bg_capsule">#191917</color>   <!-- bg-canvas (neutral-950) -->
+    <color name="bg_panel">#2F2F2B</color>     <!-- bg-surface (neutral-900) -->
+    <color name="bg_raised">#484842</color>    <!-- bg-surface-raised (neutral-800) -->
 
-    <!-- 信号色：终末地黄 -->
-    <color name="accent_yellow_green">#FFFA00</color>
-    <!-- 信号色的暗态（未激活/次要描边），按 #FFFA00 压暗得到 -->
-    <color name="accent_yellow_dim">#8A8700</color>
+    <!-- Brand（primary-400 / 300）：暗底上的强调，已降到不刺眼 -->
+    <color name="accent_yellow_green">#BDB900</color>
+    <color name="accent_yellow_dim">#848100</color>
 
-    <!-- 状态色：充电中 = 已验证/在线 -->
-    <color name="accent_green">#00FFA2</color>
-    <!-- 低电量告警 -->
-    <color name="accent_red">#FF4D4F</color>
+    <!-- Status -->
+    <color name="accent_green">#58AC6D</color>  <!-- bg-success dark -->
+    <color name="accent_red">#EA6959</color>    <!-- bg-error dark -->
 
-    <!-- 组件里的图标底板 -->
+    <!-- Text -->
+    <color name="text_primary">#EFEFED</color>
+    <color name="text_secondary">#CBCBC7</color>
+    <color name="text_tertiary">#B3B3AD</color>
+
+    <!-- Line / track -->
+    <color name="divider">#3A3A36</color>
+    <color name="track_dark">#484842</color>
+    <color name="badge_dark">#2F2F2B</color>
+
+    <!-- 组件：图标底板与暗帧 -->
     <color name="icon_plate">#E9E7E4</color>
     <color name="icon_dark">#141313</color>
-
-    <!-- 文字三层（纸白起手，逐层降低不透明度） -->
-    <color name="text_primary">#F2F2F0</color>
-    <color name="text_secondary">#99F2F2F0</color>
-    <color name="text_tertiary">#66F2F2F0</color>
-
-    <!-- 分隔线 / 轨道 -->
-    <color name="divider">#1FF2F2F0</color>
-    <color name="badge_dark">#232323</color>
-    <color name="track_dark">#3A3A3A</color>
-
-    <!-- 充电提示脉冲用的"暗帧"（按 #FFFA00 与底色 #191919 混合 55% 得到） -->
-    <color name="accent_yellow_green_dim">#8C8926</color>
-    <color name="text_primary_dim">#888888</color>
+    <color name="accent_yellow_green_dim">#84812A</color>
+    <color name="text_primary_dim">#8A8A84</color>
 </resources>

@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 自适应图标前景。闪电用标准轮廓（24 坐标系），整体缩放到 108 视口的安全区内。 -->
+<!--
+  自适应图标前景：刀锋闪电，绕 y=12 水平切变 tan(13°)，两道横切边保持水平。
+  与 drawable/ic_bolt.png 使用同一条路径（那边是位图，组件 RemoteViews 需要）。
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:scaleX="2.1" android:scaleY="2.1"
-        android:translateX="28.8" android:translateY="28.8">
+    <group android:scaleX="2.0" android:scaleY="2.0"
+        android:translateX="30" android:translateY="30">
         <path
             android:fillColor="@color/accent_yellow_green"
-            android:pathData="M13 2 L4 14 L11 14 L10 22 L20 10 L13 10 Z"/>
+            android:pathData="M12.46 1 L6.29 12.4 L11.29 12.4 L11.74 23 L18.22 11.2 L13.22 11.2 Z"/>
     </group>
 </vector>
