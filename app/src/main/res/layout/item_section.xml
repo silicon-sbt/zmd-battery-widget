@@ -4,23 +4,23 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp"
-    android:paddingTop="20dp"
-    android:paddingBottom="6dp">
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:paddingTop="24dp"
+    android:paddingBottom="8dp">
     <View
         android:layout_width="2dp"
         android:layout_height="11dp"
         android:layout_marginEnd="8dp"
         android:background="@color/accent_yellow_green"/>
     <TextView
-        android:id="@android:id/title"
+        android:id="@+id/section_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="12sp"
         android:textStyle="bold"
         android:fontFamily="sans-serif-medium"
-        android:letterSpacing="0.08"
+        android:letterSpacing="0.06"
         android:includeFontPadding="false"
         android:textColor="@color/text_secondary"/>
 </LinearLayout>

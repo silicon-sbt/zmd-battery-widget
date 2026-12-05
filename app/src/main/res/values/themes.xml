@@ -4,6 +4,7 @@
         <item name="colorPrimary">@color/accent_yellow_green</item>
         <item name="colorPrimaryDark">@color/bg_capsule</item>
         <item name="colorAccent">@color/accent_yellow_green</item>
+        <item name="colorControlActivated">@color/accent_yellow_green</item>
         <item name="android:windowBackground">@color/bg_capsule</item>
         <item name="android:colorBackground">@color/bg_capsule</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
@@ -11,7 +12,6 @@
         <item name="android:textColorHint">@color/text_tertiary</item>
         <!-- 关键：App 主题里 textColorPrimary 是白色，若不给弹窗指定深色弹窗主题，
              DayNight 浅色弹窗背景 + 白字 = 白字白底看不见（用户反馈的"弹窗说明没显示/是白的"） -->
-        <item name="preferenceTheme">@style/Theme.ZmdCharge.Preference</item>
         <item name="alertDialogTheme">@style/Theme.ZmdCharge.Dialog</item>
         <item name="android:alertDialogTheme">@style/Theme.ZmdCharge.Dialog</item>
     </style>
@@ -52,53 +52,4 @@
         <item name="android:windowAnimationStyle">@null</item>
     </style>
 
-    <!-- ============ 设置页视觉（按 Material 3 + android-design skill） ============ -->
-    <!--
-      字号角色照 M3 类型量表：
-        行标题  titleMedium  16sp / 24 行高
-        行摘要  bodyMedium   14sp / 20 行高
-        分组名  labelMedium  12sp / 16 行高
-      间距走 8dp 栅格，紧凑窗口左右边距 16dp。
-      注意：androidx.preference 读的是【不带 android: 前缀】的 titleTextAppearance /
-      summaryTextAppearance（本库自定义属性）。之前写成 android:titleTextAppearance
-      是平台属性，偏好库根本不理，所以字号一直不生效 —— 这是踩过的坑。
-    -->
-    <style name="Theme.ZmdCharge.Preference" parent="PreferenceThemeOverlay">
-        <item name="preferenceCategoryStyle">@style/Zmd.PrefCategory</item>
-        <item name="preferenceStyle">@style/Zmd.Pref</item>
-        <item name="switchPreferenceCompatStyle">@style/Zmd.Pref</item>
-        <item name="checkBoxPreferenceStyle">@style/Zmd.Pref</item>
-        <item name="seekBarPreferenceStyle">@style/Zmd.PrefSeek</item>
-    </style>
-
-    <!-- 分组标题：labelMedium，低调的中性色（黄是信号，不铺在标题上） -->
-    <style name="Zmd.PrefCategory" parent="@style/Preference.Category">
-        <item name="android:layout">@layout/zmd_pref_category</item>
-    </style>
-
-    <style name="Zmd.Pref" parent="@style/Preference">
-        <item name="android:layout">@layout/zmd_pref_row</item>
-    </style>
-
-    <!-- 带滑杆的行：上方留白与普通行一致，下方多留一点给数值标签 -->
-    <style name="Zmd.PrefSeek" parent="@style/Preference.SeekBarPreference">
-        <item name="android:layout">@layout/zmd_pref_seekbar</item>
-    </style>
-
-    <!-- titleMedium：16sp / 24 行高 -->
-    <style name="Zmd.Text.Title" parent="@android:style/TextAppearance.Material.Body1">
-        <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="android:includeFontPadding">false</item>
-    </style>
-
-    <!-- bodyMedium：14sp / 20 行高 -->
-    <style name="Zmd.Text.Summary" parent="@android:style/TextAppearance.Material.Body1">
-        <item name="android:textSize">14sp</item>
-        <item name="android:textColor">@color/text_secondary</item>
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="android:includeFontPadding">false</item>
-        <item name="android:lineSpacingExtra">2dp</item>
-    </style>
 </resources>
