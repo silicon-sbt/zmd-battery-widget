@@ -2,18 +2,25 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:paddingTop="22dp"
-    android:paddingBottom="8dp"
-    android:paddingStart="24dp"
-    android:paddingEnd="24dp">
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="20dp"
+    android:paddingBottom="6dp">
+    <View
+        android:layout_width="2dp"
+        android:layout_height="11dp"
+        android:layout_marginEnd="8dp"
+        android:background="@color/accent_yellow_green"/>
     <TextView
         android:id="@android:id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="11sp"
+        android:textSize="12sp"
         android:textStyle="bold"
         android:fontFamily="sans-serif-medium"
-        android:letterSpacing="0.12"
-        android:textColor="@color/text_tertiary"/>
+        android:letterSpacing="0.08"
+        android:includeFontPadding="false"
+        android:textColor="@color/text_secondary"/>
 </LinearLayout>

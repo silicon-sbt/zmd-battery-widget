@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 自适应图标前景。闪电用标准轮廓（24 坐标系），整体缩放到 108 视口的安全区内。 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="@color/accent_yellow_green"
-        android:pathData="M13 2 L4 13 L12 13 L18 2 Z M13 11 L20 11 L13 22 L4 22 Z"/>
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="2.1" android:scaleY="2.1"
+        android:translateX="28.8" android:translateY="28.8">
+        <path
+            android:fillColor="@color/accent_yellow_green"
+            android:pathData="M13 2 L4 14 L11 14 L10 22 L20 10 L13 10 Z"/>
+    </group>
 </vector>

@@ -52,8 +52,17 @@
         <item name="android:windowAnimationStyle">@null</item>
     </style>
 
-    <!-- ============ 设置页视觉：统一行距、分组标题、分隔线 ============ -->
-    <!-- 用 preferenceTheme 覆盖，避免逐条改 layout（奥卡姆：一处生效全局） -->
+    <!-- ============ 设置页视觉（按 Material 3 + android-design skill） ============ -->
+    <!--
+      字号角色照 M3 类型量表：
+        行标题  titleMedium  16sp / 24 行高
+        行摘要  bodyMedium   14sp / 20 行高
+        分组名  labelMedium  12sp / 16 行高
+      间距走 8dp 栅格，紧凑窗口左右边距 16dp。
+      注意：androidx.preference 读的是【不带 android: 前缀】的 titleTextAppearance /
+      summaryTextAppearance（本库自定义属性）。之前写成 android:titleTextAppearance
+      是平台属性，偏好库根本不理，所以字号一直不生效 —— 这是踩过的坑。
+    -->
     <style name="Theme.ZmdCharge.Preference" parent="PreferenceThemeOverlay">
         <item name="preferenceCategoryStyle">@style/Zmd.PrefCategory</item>
         <item name="preferenceStyle">@style/Zmd.Pref</item>
@@ -62,30 +71,34 @@
         <item name="seekBarPreferenceStyle">@style/Zmd.PrefSeek</item>
     </style>
 
-    <!-- 分组标题：小字号 + 强调色 + 上留白，替代原来那行又粗又大的黄色标题 -->
+    <!-- 分组标题：labelMedium，低调的中性色（黄是信号，不铺在标题上） -->
     <style name="Zmd.PrefCategory" parent="@style/Preference.Category">
         <item name="android:layout">@layout/zmd_pref_category</item>
     </style>
 
-    <!--
-      行样式：间距收紧 + 标题字号钉死。
-      字号之所以要管：preferenceStyle 继承链在不同 AppCompat 版本下会解析成
-      较大的 Subhead（实测 18~20sp），终末地是编辑风，标题应当偏小、字重中等。
-    -->
     <style name="Zmd.Pref" parent="@style/Preference">
-        <item name="android:paddingTop">13dp</item>
-        <item name="android:paddingBottom">13dp</item>
-        <item name="android:minHeight">54dp</item>
-        <item name="android:titleTextAppearance">@style/Zmd.Text.Title</item>
+        <item name="android:layout">@layout/zmd_pref_row</item>
     </style>
 
-    <style name="Zmd.Text.Title" parent="@android:style/TextAppearance.Material.Body1">
-        <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/text_primary</item>
-    </style>
-
+    <!-- 带滑杆的行：上方留白与普通行一致，下方多留一点给数值标签 -->
     <style name="Zmd.PrefSeek" parent="@style/Preference.SeekBarPreference">
-        <item name="android:paddingTop">10dp</item>
-        <item name="android:paddingBottom">16dp</item>
+        <item name="android:layout">@layout/zmd_pref_seekbar</item>
+    </style>
+
+    <!-- titleMedium：16sp / 24 行高 -->
+    <style name="Zmd.Text.Title" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- bodyMedium：14sp / 20 行高 -->
+    <style name="Zmd.Text.Summary" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineSpacingExtra">2dp</item>
     </style>
 </resources>

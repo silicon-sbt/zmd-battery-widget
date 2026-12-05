@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置行背景：可点击水波纹 + 底部 1dp 细线（左右各内缩 16dp）。
+     这就是「细描边」分组的做法：不用卡片堆叠，只靠发丝线分区，更像精密仪器的表盘。 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#1FF2F2F0">
+    <item>
+        <layer-list>
+            <item android:gravity="bottom">
+                <inset android:left="16dp" android:right="16dp">
+                    <shape android:shape="rectangle">
+                        <size android:height="1dp"/>
+                        <solid android:color="@color/divider"/>
+                    </shape>
+                </inset>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

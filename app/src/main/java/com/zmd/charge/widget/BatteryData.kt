@@ -45,19 +45,23 @@ object BatteryData {
         //   ① counter 报的是完整容量 → 直接采用；
         //   ② counter 约为一半 → 判定为单芯报数，乘 2 后采用；
         //   ③ 两者都对不上 → 才回落到推算值。
+        // 判据要落在「反推满容量」上，不能只看剩余值接不接近 ——
+        // 实测踩坑：67% 时 counter 报 1410mAh（单芯），×2=2820 恰好落在
+        // 「推算值 3685 的 ±35%」区间里，于是被误采纳，显示 2820/5500（=51%），与 67% 自相矛盾。
+        // 换成反推：满容量 = counter / percent × 100，只有它接近设计容量才说明口径可用。
         try {
             val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
             val counter = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
-            if (counter != Int.MIN_VALUE && counter > 0) {
-                val measured = counter / 1000          // µAh -> mAh
-                val singleHalf = measured * 2          // 双电芯只报单芯时的完整值
+            if (counter != Int.MIN_VALUE && counter > 0 && percent in 5..99 && design > 0) {
+                val measured = counter / 1000              // µAh -> mAh
+                fun plausible(mah: Int): Boolean {
+                    val impliedFull = mah * 100 / percent  // 反推满容量
+                    return impliedFull in (design * 85 / 100)..(design * 120 / 100)
+                }
                 remaining = when {
-                    // 完整口径：与推算值接近（±35%）
-                    expected > 0 && measured in (expected * 65 / 100)..(expected * 135 / 100) -> measured
-                    // 单芯口径：翻倍后与推算值接近
-                    expected > 0 && singleHalf in (expected * 65 / 100)..(expected * 135 / 100) -> singleHalf
-                    // 都不像：信推算值（百分比本身来自系统，最可靠）
-                    else -> expected
+                    plausible(measured) -> measured
+                    plausible(measured * 2) -> measured * 2   // 双电芯只报单芯
+                    else -> expected                          // 口径都对不上：信系统百分比
                 }.coerceIn(0, design)
             }
         } catch (_: Throwable) {}

@@ -11,7 +11,7 @@
     -->
 
     <!-- 背景层 -->
-    <color name="bg_capsule">#191919</color>
+    <color name="bg_capsule">#131313</color>
     <color name="bg_panel">#181A18</color>
 
     <!-- 信号色：终末地黄 -->
