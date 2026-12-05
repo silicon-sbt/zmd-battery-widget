@@ -20,10 +20,14 @@
     <style name="Theme.ZmdCharge.Dialog" parent="Theme.AppCompat.Dialog.Alert">
         <item name="colorAccent">@color/accent_yellow_green</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
-        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorSecondary">@color/text_tertiary</item>
         <item name="android:textColorTertiary">@color/text_tertiary</item>
         <item name="android:windowBackground">@drawable/dialog_panel</item>
-        <item name="android:colorBackground">@color/bg_capsule</item>
+        <item name="android:colorBackground">@color/bg_panel</item>
+        <item name="android:backgroundDimAmount">0.62</item>
+        <!-- 标题与列表项统一到卡片字号：默认 22sp 的 Large 在弹窗里太大 -->
+        <item name="android:textAppearanceLarge">@style/Zmd.Dialog.Title</item>
+        <item name="android:textAppearanceMedium">@style/Zmd.Dialog.Body</item>
     </style>
 
     <!-- 日志页顶部的胶囊小按钮 -->
@@ -52,4 +56,18 @@
         <item name="android:windowAnimationStyle">@null</item>
     </style>
 
+
+    <style name="Zmd.Dialog.Title" parent="@android:style/TextAppearance.Material.Title">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="Zmd.Dialog.Body" parent="@android:style/TextAppearance.Material.Body1">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
 </resources>

@@ -420,11 +420,23 @@ class SettingsActivity : AppCompatActivity() {
             inputType = android.text.InputType.TYPE_CLASS_NUMBER
             setText(DeviceCapacity.lookup(this@SettingsActivity).toString())
             setSelection(text.length)
-            setPadding(dp(20), dp(12), dp(20), dp(12))
+            setPadding(dp(20), dp(14), dp(20), dp(14))
+            // 弹窗是深底，输入框必须显式给亮色文字，否则默认黑字看不见
+            setTextColor(ContextCompat.getColor(context, R.color.text_primary))
+            setHintTextColor(ContextCompat.getColor(context, R.color.text_tertiary))
+            backgroundTintList = android.content.res.ColorStateList.valueOf(
+                ContextCompat.getColor(context, R.color.accent_yellow_green)
+            )
         }
         AlertDialog.Builder(this, R.style.Theme_ZmdCharge_Dialog)
             .setTitle("标称容量 (mAh)")
-            .setView(input)
+            .setView(android.widget.FrameLayout(this).apply {
+                setPadding(dp(20), dp(4), dp(20), dp(4))
+                addView(input, android.widget.FrameLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+                ))
+            })
             .setPositiveButton("保存") { _, _ ->
                 val v = input.text.toString().trim().toIntOrNull()
                 if (v == null || v !in 500..30000) {

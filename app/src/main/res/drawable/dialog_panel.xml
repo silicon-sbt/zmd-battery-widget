@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 弹窗底板：深炭圆角 + 细黄绿描边，和组件/设置页同一套视觉 -->
+<!--
+  弹窗底板：与设置页卡片同一块面（bg-panel）+ 1dp 发丝描边。
+  之前是暖灰 #332F30 配黄绿描边，属于旧配色，和现在的扁平卡片风格冲突。
+-->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#332F30"/>
-    <stroke android:width="1dp" android:color="#59C6CA4C"/>
+    <solid android:color="@color/bg_panel"/>
+    <stroke android:width="1dp" android:color="@color/divider"/>
     <corners android:radius="16dp"/>
 </shape>
