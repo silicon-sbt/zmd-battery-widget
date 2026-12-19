@@ -21,6 +21,8 @@
 - [zmd-charge-v1.0.6.4.apk](https://github.com/silicon-sbt/zmd-battery-widget/releases/download/v1.0.6.4/zmd-charge-v1.0.6.4.apk)
 - [Releases 全部版本](https://github.com/silicon-sbt/zmd-battery-widget/releases)
 
+> **只要 APK 即可**：不要点仓库里的 `Code → Download ZIP` 下载源码包。源码里有 51 张图片（42 张组件进度环 + 7 张图标 + docs 里的预览图和赞助码），手机浏览器自动解压后，相册会把它们当照片扫出来——那**不是**安装应用产生的。
+
 APK 内嵌的 HarmonyOS Sans SC 字体已做**子集化**（仅含本应用用到的字符），三个字重合计约 365 KB（完整字体约 25MB），外观与完整字体一致。
 
 ## 功能
