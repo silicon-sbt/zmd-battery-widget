@@ -4,21 +4,46 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
+import com.zmd.charge.settings.Prefs
 
 data class BatterySnapshot(
     val percent: Int,
     val charging: Boolean,
     val remainingMah: Int,
-    val designMah: Int
+    /** 满充容量：优先取实际值（随电池老化变化），读不到时回落标称容量 */
+    val fullMah: Int
 )
 
 object BatteryData {
+    private const val SYSFS = "/sys/class/power_supply/battery"
+
+    /**
+     * 实际满充容量（mAh）。
+     *
+     * 系统百分比是相对「当前实际满充容量」算的，而电池用久了会衰减：实际满充容量通常
+     * 比标称容量低几个百分点（实测 V2403A 约 5%）。如果一直拿标称容量去乘百分比，
+     * 剩余 mAh 就会系统性偏高 —— 用户看到的就是"差 5%"。
+     *
+     * 所以优先读 sysfs 的 charge_full（电量岛那边本来就读它，两边这样才对得上）。
+     * 单位是 µAh；若读不到、或数值明显不合理（不在标称的 70%~115%），回落到标称容量。
+     * 用户手动强制了标称容量时尊重用户输入。
+     */
+    private fun actualFullMah(context: Context, nominal: Int): Int {
+        if (nominal <= 0 || Prefs.forceCapacity(context)) return nominal
+        val uah = runCatching {
+            java.io.File(SYSFS, "charge_full").readText().trim().toLong()
+        }.getOrDefault(-1L)
+        if (uah <= 0) return nominal
+        val mah = (uah / 1000).toInt()
+        return if (mah in (nominal * 70 / 100)..(nominal * 115 / 100)) mah else nominal
+    }
+
     /**
      * @param chargingOverride 非空时强制使用该充电状态。
      *   用于插拔电广播到达瞬间（此时 sticky 电量广播可能还没更新，会读到旧状态导致响应迟滞）。
      */
     fun read(context: Context, chargingOverride: Boolean? = null): BatterySnapshot {
-        val design = DeviceCapacity.lookup(context)
+        val design = actualFullMah(context, DeviceCapacity.lookup(context))
 
         val intent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         var percent = 0
@@ -33,7 +58,7 @@ object BatteryData {
         }
         if (chargingOverride != null) charging = chargingOverride
 
-        // 剩余容量：以「设计容量 × 百分比」为基准值
+        // 剩余容量：以「满充容量 × 百分比」为基准值
         val expected = design * percent / 100
         var remaining = expected
 

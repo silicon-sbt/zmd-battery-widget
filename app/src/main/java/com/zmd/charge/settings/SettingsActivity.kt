@@ -254,7 +254,7 @@ class SettingsActivity : AppCompatActivity() {
 
         addAction(
             card, "capacity_fallback", "标称容量",
-            "未识别到机型时用这个值",
+            "未识别到机型时用这个值；填实际满充容量可校准剩余 mAh",
             valueProvider = { DeviceCapacity.lookup(this).toString() + " mAh" }
         ) { editCapacity() }
 

@@ -78,7 +78,7 @@ class App : Application() {
                         lastPercent = snap.percent
                         lastCharging = snap.charging
                         LogFile.i("Battery", "电量 " + snap.percent + "% 充电中=" + snap.charging +
-                                " 剩余 " + snap.remainingMah + "/" + snap.designMah + " mAh")
+                                " 剩余 " + snap.remainingMah + "/" + snap.fullMah + " mAh")
                     }
                     BatteryWidgetProvider.refresh(context)
                 }

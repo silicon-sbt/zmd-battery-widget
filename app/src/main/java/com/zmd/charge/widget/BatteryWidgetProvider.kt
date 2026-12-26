@@ -215,7 +215,7 @@ private fun buildViews(context: Context, id: Int): RemoteViews {
         views.setTextViewText(R.id.txt_percent, snap.percent.toString() + "%")
         views.setImageViewResource(R.id.ring_image, arcRes(context, snap.percent, snap.charging))
         views.setTextViewText(R.id.txt_remaining, snap.remainingMah.toString())
-        views.setTextViewText(R.id.txt_max, "/ " + snap.designMah.toString())
+        views.setTextViewText(R.id.txt_max, "/ " + snap.fullMah.toString())
 
         val threshold = Prefs.lowThreshold(context)
         val isLow = snap.percent < threshold
@@ -242,7 +242,7 @@ private fun buildViews(context: Context, id: Int): RemoteViews {
                 " 快充=" + BatteryWidgetProvider.hintFast + ")"
     else "正常显示") + " 宽=" + widthDp + "dp 格数=" + cols + (if (compact) "(紧凑)" else "") +
             " " + snap.percent + "% 充电中=" + snap.charging +
-            " " + snap.remainingMah + "/" + snap.designMah + "mAh 容量来源=" +
+            " " + snap.remainingMah + "/" + snap.fullMah + "mAh 容量来源=" +
             DeviceCapacity.source(context))
 
     return views
