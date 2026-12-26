@@ -16,9 +16,9 @@
 
 ## 下载
 
-**最新版 v1.0.6.4**（正好 3.25 MB 的玩梗版）：
+**最新版 v1.0.6.5**（正好 3.25 MB 的玩梗版）：
 
-- [zmd-charge-v1.0.6.4.apk](https://github.com/silicon-sbt/zmd-battery-widget/releases/download/v1.0.6.4/zmd-charge-v1.0.6.4.apk)
+- [zmd-charge-v1.0.6.5.apk](https://github.com/silicon-sbt/zmd-battery-widget/releases/download/v1.0.6.5/zmd-charge-v1.0.6.5.apk)
 - [Releases 全部版本](https://github.com/silicon-sbt/zmd-battery-widget/releases)
 
 > **只要 APK 即可**：不要点仓库里的 `Code → Download ZIP` 下载源码包。源码里有 51 张图片（42 张组件进度环 + 7 张图标 + docs 里的预览图和赞助码），手机浏览器自动解压后，相册会把它们当照片扫出来——那**不是**安装应用产生的。
@@ -108,6 +108,11 @@ gradle assembleDebug   # 产物：app/build/outputs/apk/debug/app-debug.apk
 
 <details>
 <summary>展开历史版本</summary>
+
+### v1.0.6.5
+- **剩余容量改用「实际满充容量」**：优先读 sysfs `charge_full`（落在标称 70%~115% 才采信），读不到回落标称容量 —— 修掉电池老化后剩余 mAh 系统性偏高几个百分点的问题（实测约 5%）
+- 设置页「标称容量」说明补充：系统不允许读实际容量时，可手动填实际满充容量来校准
+- Android 15/16 上第三方 App 读 `/sys/class/power_supply` 会被 SELinux 拦截，此时自动回落标称容量，不影响使用
 
 ### v1.0.6.4
 - **设置页整体重做**：改成卡片分组，每行右侧直接显示当前值（自动 / 实心 / 5500 mAh / 100），去掉两行以上的说明文字；标称容量填完自动勾选「以我为准」
